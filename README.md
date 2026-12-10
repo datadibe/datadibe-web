@@ -60,15 +60,11 @@ Después, en GitHub, ve a **Settings > Pages > Custom domain** y escribe `www.da
 
 Recomendado: en **Settings (de tu cuenta) > Pages**, verifica el dominio `datadibe.com` para que nadie pueda usarlo en otro repositorio de GitHub. Se hace con un registro TXT.
 
-## 3. Activar el formulario (FormSubmit)
+## 3. Formulario (Web3Forms)
 
-El formulario envía los mensajes a info@datadibe.com a través de FormSubmit (gratis, sin cuenta).
-
-1. Con la web ya en el dominio, envía un mensaje de prueba desde el formulario.
-2. Llegará a info@datadibe.com un correo de FormSubmit para **activar** el formulario. Confírmalo.
-3. A partir de ahí, cada mensaje llega al correo y el visitante ve la página `/gracias/`.
-
-Opcional: FormSubmit te da una dirección cifrada (un código largo) para no dejar el correo visible en el código. Si la usas, cámbiala en el `action` del formulario de `index.html`.
+El formulario envía los mensajes a info@datadibe.com a través de Web3Forms (gratis hasta 250 envíos al mes).
+La clave (`access_key`) está en `index.html` y es pública por diseño: solo dirige los mensajes a ese correo.
+Si Gmail los manda a spam, crea un filtro para el remitente de Web3Forms con "No enviar nunca a Spam".
 
 ## 4. Google Search Console
 

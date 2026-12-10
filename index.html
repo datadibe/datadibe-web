@@ -12,6 +12,8 @@
   <meta property="og:url" content="https://www.datadibe.com/">
   <meta property="og:image" content="https://www.datadibe.com/img/logo.png">
   <meta property="og:locale" content="es_ES">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://api.web3forms.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#161816">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/styles.css">
@@ -138,14 +140,14 @@
         <div>
           <span class="etiqueta">Contacto</span>
           <h2>Contáctanos</h2>
-          <!-- Formulario sin servidor: FormSubmit reenvía cada mensaje a info@datadibe.com.
-               El primer envío dispara un correo de activación que hay que confirmar una vez. -->
-          <form id="form-contacto" action="https://formsubmit.co/info@datadibe.com" method="POST">
-            <input type="hidden" name="_subject" value="Nuevo mensaje desde datadibe.com">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="https://www.datadibe.com/gracias/">
-            <input type="text" name="_honey" class="oculto" tabindex="-1" autocomplete="off">
+          <!-- Formulario sin servidor: Web3Forms reenvía cada mensaje a info@datadibe.com.
+               La access_key es pública por diseño: solo sirve para dirigir los mensajes a ese correo. -->
+          <form id="form-contacto" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="4396b411-6666-472a-801b-6ee88cb4a51d">
+            <input type="hidden" name="subject" value="Nuevo mensaje desde datadibe.com">
+            <input type="hidden" name="from_name" value="Web datadibe.com">
+            <input type="hidden" name="redirect" value="https://www.datadibe.com/gracias/">
+            <input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off">
             <div>
               <label for="nombre">Nombre *</label>
               <input id="nombre" name="nombre" type="text" autocomplete="name" required>
@@ -206,11 +208,11 @@
       boton.disabled = true; boton.textContent = 'Enviando…';
       estado.className = 'estado-form'; estado.textContent = '';
       try {
-        const r = await fetch('https://formsubmit.co/ajax/info@datadibe.com', {
+        const r = await fetch('https://api.web3forms.com/submit', {
           method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f)
         });
         const d = await r.json().catch(() => ({}));
-        if (!r.ok || String(d.success) !== 'true') throw new Error();
+        if (!r.ok || d.success !== true) throw new Error();
         f.reset();
         estado.classList.add('ok');
         estado.textContent = '¡Gracias! Hemos recibido tu mensaje y te responderemos lo antes posible.';

@@ -37,7 +37,7 @@
   <header class="cabecera">
     <div class="contenedor">
       <a class="logo" href="/" aria-label="datadibe, inicio">
-        <img src="/img/logo.webp" alt="datadibe" width="133" height="58"
+        <img src="/img/logo.webp" alt="datadibe" width="129" height="58"
              onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'marca-texto',innerHTML:'DATA<span>DIBE</span>'}))">
       </a>
       <button class="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
@@ -140,8 +140,9 @@
           <h2>Contáctanos</h2>
           <!-- Formulario sin servidor: FormSubmit reenvía cada mensaje a info@datadibe.com.
                El primer envío dispara un correo de activación que hay que confirmar una vez. -->
-          <form action="https://formsubmit.co/info@datadibe.com" method="POST">
+          <form id="form-contacto" action="https://formsubmit.co/info@datadibe.com" method="POST">
             <input type="hidden" name="_subject" value="Nuevo mensaje desde datadibe.com">
+            <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_next" value="https://www.datadibe.com/gracias/">
             <input type="text" name="_honey" class="oculto" tabindex="-1" autocomplete="off">
@@ -167,6 +168,7 @@
             </div>
             <p class="nota-legal">Responsable: Diego Herrera Ochoa (datadibe). Finalidad: responder a tu consulta. No se cederán tus datos a terceros salvo obligación legal. Puedes ejercer tus derechos de acceso, rectificación y supresión en info@datadibe.com. Más información en la <a href="/politica-de-privacidad/">política de privacidad</a>.</p>
             <div><button class="boton boton-lleno" type="submit">Enviar mensaje</button></div>
+            <p class="estado-form" role="status" aria-live="polite"></p>
           </form>
         </div>
         <aside class="ficha">
@@ -194,6 +196,31 @@
     const b = document.querySelector('.menu-boton'), m = document.getElementById('menu');
     b.addEventListener('click', () => { const a = m.classList.toggle('abierto'); b.setAttribute('aria-expanded', a); });
     m.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { m.classList.remove('abierto'); b.setAttribute('aria-expanded', false); }));
+
+    // Envío del formulario sin salir de la página (si falla JavaScript, se envía de la forma normal)
+    const f = document.getElementById('form-contacto');
+    const estado = f.querySelector('.estado-form');
+    const boton = f.querySelector('button[type=submit]');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      boton.disabled = true; boton.textContent = 'Enviando…';
+      estado.className = 'estado-form'; estado.textContent = '';
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/info@datadibe.com', {
+          method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f)
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || String(d.success) !== 'true') throw new Error();
+        f.reset();
+        estado.classList.add('ok');
+        estado.textContent = '¡Gracias! Hemos recibido tu mensaje y te responderemos lo antes posible.';
+      } catch {
+        estado.classList.add('error');
+        estado.innerHTML = 'No se ha podido enviar. Escríbenos directamente a <a href="mailto:info@datadibe.com">info@datadibe.com</a>.';
+      } finally {
+        boton.disabled = false; boton.textContent = 'Enviar mensaje';
+      }
+    });
   </script>
 </body>
 </html>

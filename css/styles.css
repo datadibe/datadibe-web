@@ -142,3 +142,10 @@ textarea { min-height: 150px; resize: vertical; }
   .datos { position: static; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Mensaje de estado del formulario */
+.estado-form { margin: 0; font-weight: 700; }
+.estado-form:empty { display: none; }
+.estado-form.ok { color: var(--verde-oscuro); background: var(--verde-claro); padding: .9rem 1.1rem; border-radius: 6px; }
+.estado-form.error { color: #8a1f11; background: #fbe9e6; padding: .9rem 1.1rem; border-radius: 6px; }
+button:disabled { opacity: .7; cursor: wait; }

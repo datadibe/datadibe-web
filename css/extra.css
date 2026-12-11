@@ -30,3 +30,8 @@
   .caso-cuerpo { grid-template-columns: 1fr; padding: 1.5rem; }
   .caso-cabeza { padding: 1.5rem; }
 }
+
+/* Portada: la etiqueta es el H1 (SEO) y el eslogan es un párrafo con el mismo aspecto que tenía el H1 */
+.portada h1.etiqueta { display: inline-block; font-family: var(--sans); font-size: 0.8rem; font-weight: 700; line-height: 1.7; letter-spacing: 0.14em; text-transform: uppercase; color: var(--verde); max-width: none; margin: 0 0 1rem; }
+.portada .eslogan { font-family: var(--serif); font-weight: 700; font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.25; color: var(--blanco); max-width: 16ch; margin: 0 0 0.6em; }
+.portada .eslogan em { color: var(--verde); }

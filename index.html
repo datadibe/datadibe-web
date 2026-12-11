@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DATADIBE | Análisis de datos para empresas y sector agroalimentario</title>
-  <meta name="description" content="Consultoría y análisis de datos para empresas, especializada en el sector agroalimentario. Diagnóstico de datos, estadística, dashboards y modelos predictivos desde Jaén.">
+  <meta name="description" content="Consultoría y análisis de datos para empresas, especializada en el sector agroalimentario. Automatización de informes, cuadros de mando, estadística de ensayos y modelos predictivos desde Jaén.">
   <link rel="canonical" href="https://www.datadibe.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DATADIBE | Convierte tus datos en decisiones">
@@ -17,6 +17,7 @@
   <meta name="theme-color" content="#161816">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/extra.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -28,8 +29,9 @@
     "description": "Consultoría y análisis de datos para empresas, especializada en el sector agroalimentario.",
     "address": { "@type": "PostalAddress", "addressLocality": "Jaén", "addressCountry": "ES" },
     "areaServed": "ES",
+    "sameAs": ["https://www.linkedin.com/company/datadibe/", "https://github.com/datadibe"],
     "founder": { "@type": "Person", "name": "Diego Herrera Ochoa", "jobTitle": "Doctor en Ciencias de la Salud, analista de datos" },
-    "knowsAbout": ["Análisis de datos", "Estadística aplicada", "Dashboards", "Modelos predictivos", "Sector agroalimentario", "Aceite de oliva"]
+    "knowsAbout": ["Análisis de datos", "Automatización de informes", "Estadística aplicada", "Cuadros de mando", "Modelos predictivos", "Sector agroalimentario", "Aceite de oliva"]
   }
   </script>
 </head>
@@ -39,12 +41,13 @@
   <header class="cabecera">
     <div class="contenedor">
       <a class="logo" href="/" aria-label="DATADIBE, inicio">
-        <img src="/img/logo.webp" alt="DATADIBE" width="129" height="58"
-             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'marca-texto',innerHTML:'DATA<span>DIBE</span>'}))">
+        <img src="/img/logo.webp" alt="DATADIBE" width="129" height="58" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'marca-texto',innerHTML:'DATA&lt;span&gt;DIBE&lt;/span&gt;'}))">
       </a>
       <button class="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
       <ul class="menu" id="menu">
         <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+        <li><a href="#casos">Casos</a></li>
         <li><a href="#sobre">Sobre DATADIBE</a></li>
         <li><a class="boton boton-lleno" href="#contacto">Contactar</a></li>
       </ul>
@@ -55,24 +58,24 @@
     <section class="portada">
       <svg class="fondo" viewBox="0 0 600 400" aria-hidden="true">
         <g fill="none" stroke="#87a96b" stroke-width="1.5">
-          <path d="M0 340 C 80 330, 120 260, 190 270 S 300 180, 360 200 S 470 90, 600 60" stroke-opacity=".9"/>
-          <path d="M0 370 C 90 360, 140 310, 210 315 S 320 250, 390 255 S 500 170, 600 150" stroke-opacity=".45"/>
+          <path d="M0 340 C 80 330, 120 260, 190 270 S 300 180, 360 200 S 470 90, 600 60" stroke-opacity=".9"></path>
+          <path d="M0 370 C 90 360, 140 310, 210 315 S 320 250, 390 255 S 500 170, 600 150" stroke-opacity=".45"></path>
         </g>
         <g fill="#87a96b">
-          <circle cx="190" cy="270" r="4"/><circle cx="360" cy="200" r="4"/><circle cx="470" cy="110" r="4"/><circle cx="560" cy="70" r="4"/>
-          <circle cx="80" cy="300" r="2" fill-opacity=".5"/><circle cx="260" cy="240" r="2" fill-opacity=".5"/><circle cx="420" cy="160" r="2" fill-opacity=".5"/>
+          <circle cx="190" cy="270" r="4"></circle><circle cx="360" cy="200" r="4"></circle><circle cx="470" cy="110" r="4"></circle><circle cx="560" cy="70" r="4"></circle>
+          <circle cx="80" cy="300" r="2" fill-opacity=".5"></circle><circle cx="260" cy="240" r="2" fill-opacity=".5"></circle><circle cx="420" cy="160" r="2" fill-opacity=".5"></circle>
         </g>
         <g fill="#87a96b" fill-opacity=".16">
-          <rect x="60" y="330" width="26" height="70"/><rect x="110" y="300" width="26" height="100"/><rect x="160" y="310" width="26" height="90"/>
-          <rect x="210" y="270" width="26" height="130"/><rect x="260" y="280" width="26" height="120"/><rect x="310" y="240" width="26" height="160"/>
-          <rect x="360" y="220" width="26" height="180"/><rect x="410" y="190" width="26" height="210"/><rect x="460" y="150" width="26" height="250"/>
-          <rect x="510" y="120" width="26" height="280"/>
+          <rect x="60" y="330" width="26" height="70"></rect><rect x="110" y="300" width="26" height="100"></rect><rect x="160" y="310" width="26" height="90"></rect>
+          <rect x="210" y="270" width="26" height="130"></rect><rect x="260" y="280" width="26" height="120"></rect><rect x="310" y="240" width="26" height="160"></rect>
+          <rect x="360" y="220" width="26" height="180"></rect><rect x="410" y="190" width="26" height="210"></rect><rect x="460" y="150" width="26" height="250"></rect>
+          <rect x="510" y="120" width="26" height="280"></rect>
         </g>
       </svg>
       <div class="contenedor">
         <span class="etiqueta">Consultoría y análisis de datos</span>
         <h1>Convierte tus datos en decisiones estratégicas <em>reales</em></h1>
-        <p>En DATADIBE ofrecemos consultoría y análisis de datos adaptable a cualquier empresa y especializada en el sector agroalimentario. Llevamos la estadística y los modelos predictivos del laboratorio a tu negocio.</p>
+        <p>Informes que se generan solos, cifras al día en lugar de a fin de mes y estadística rigurosa para tus ensayos. Consultoría y análisis de datos para empresas de cualquier sector, con especialización en el agroalimentario.</p>
         <a class="boton boton-lleno" href="#contacto">Contactar ahora</a>
       </div>
     </section>
@@ -82,31 +85,97 @@
         <div class="cabeza-seccion">
           <span class="etiqueta">Servicios</span>
           <h2>Nuestros servicios analíticos</h2>
-          <p>Aportamos soluciones rigurosas de ciencia de datos adaptadas a cada etapa de tu proyecto o empresa, combinando conocimiento científico y valor empresarial.</p>
+          <p>Cada servicio tiene un alcance definido, un entregable claro y un precio cerrado. Empezamos por lo que más horas o más errores te ahorra.</p>
         </div>
-        <div class="rejilla">
+        <div class="rejilla rejilla-servicios">
           <article class="tarjeta">
-            <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/><path d="M8.5 11.5l1.8 1.8 3.5-3.8"/></svg></div>
+            <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path><path d="M8.5 11.5l1.8 1.8 3.5-3.8"></path></svg></div>
             <h3>Diagnóstico de datos</h3>
-            <p>Evaluamos la calidad, coherencia y estructura de tus datos para identificar oportunidades de mejora y optimización de procesos.</p>
+            <p>En dos o tres días sabrás qué datos tienes, en qué estado están y qué indicadores te darían más valor. Terminas con una propuesta cerrada para el siguiente paso.</p>
           </article>
           <article class="tarjeta">
-            <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg></div>
+            <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10l4 4v12H4z"></path><path d="M14 4v4h4"></path><path d="M8 13h6M8 16.5h4"></path><path d="M20.5 15.5a3 3 0 1 1-1.2-2.4"></path><path d="M20.5 11.5v2.2h-2.2"></path></svg></div>
+            <h3>Automatización de informes</h3>
+            <p>El informe que alguien prepara cada semana copiando y pegando se genera solo a partir de tu programa de gestión y tus Excel. Te calculamos cuántas horas al año recuperas.</p>
+          </article>
+          <article class="tarjeta">
+            <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M7 14v-3M11 14V8M15 14v-4M19 14v-2"></path><path d="M8 21h8"></path></svg></div>
+            <h3>Cuadros de mando</h3>
+            <p>Ventas, márgenes, producción o campaña el mismo día, no a fin de mes, en un panel conectado a tus datos. También nos encargamos de su mantenimiento periódico.</p>
+          </article>
+          <article class="tarjeta">
+            <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"></path><path d="M7 15h10"></path></svg></div>
             <h3>Ensayos y estadística</h3>
-            <p>Análisis estadístico avanzado para ensayos de campo y laboratorio, garantizando resultados fiables y científicamente respaldados.</p>
+            <p>Te decimos si la mejora de tu producto o tratamiento es real o fruto del azar, con un informe que aguanta una revisión técnica. También te ayudamos a diseñar el ensayo antes de hacerlo.</p>
           </article>
           <article class="tarjeta">
-            <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14v-3M11 14V8M15 14v-4M19 14v-2" /><path d="M8 21h8"/></svg></div>
-            <h3>Dashboards</h3>
-            <p>Diseñamos dashboards interactivos que facilitan la monitorización visual y la toma de decisiones ágil en tu empresa.</p>
-            <p>También realizamos el mantenimiento periódico de los mismos.</p>
-          </article>
-          <article class="tarjeta">
-            <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/><path d="M3 21h18" stroke-dasharray="2 2.5"/></svg></div>
+            <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9"></path><path d="M15 6h5v5"></path><path d="M3 21h18" stroke-dasharray="2 2.5"></path></svg></div>
             <h3>Predicción e IA aplicada</h3>
-            <p>Anticípate a tendencias y optimiza rendimientos mediante algoritmos y modelos matemáticos ajustados a tu sector.</p>
+            <p>Previsiones de demanda, consumos o rendimientos cuando ya hay histórico ordenado, e IA para tareas repetitivas como leer documentos, siempre con control y sin exponer datos confidenciales.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-suave" id="como-trabajamos">
+      <div class="contenedor">
+        <div class="cabeza-seccion">
+          <span class="etiqueta">Cómo trabajamos</span>
+          <h2>Tres pasos, sin sorpresas</h2>
+          <p>Sabes desde el principio qué vas a recibir, cuándo y cuánto cuesta.</p>
+        </div>
+        <ol class="pasos">
+          <li class="paso">
+            <span class="paso-numero" aria-hidden="true">1</span>
+            <h3>Diagnóstico</h3>
+            <p>Una revisión corta de tus datos y de cómo trabajas hoy. Si después contratas el proyecto propuesto, su precio se descuenta.</p>
+          </li>
+          <li class="paso">
+            <span class="paso-numero" aria-hidden="true">2</span>
+            <h3>Propuesta a precio cerrado</h3>
+            <p>Una sola página con el problema, el entregable, el plazo, el precio y el retorno esperado. Sin tarifas por hora ni costes que crecen por el camino.</p>
+          </li>
+          <li class="paso">
+            <span class="paso-numero" aria-hidden="true">3</span>
+            <h3>Entrega documentada</h3>
+            <p>Recibes el trabajo explicado en una sesión, con documentación y código reproducible. No dependes de una caja negra, y el mantenimiento es opcional.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="seccion" id="casos">
+      <div class="contenedor">
+        <div class="cabeza-seccion">
+          <span class="etiqueta">Casos</span>
+          <h2>Un ejemplo de nuestro trabajo</h2>
+        </div>
+        <article class="caso">
+          <div class="caso-cabeza">
+            <span class="caso-origen">Proyecto MOUNTOLIVE · Universidad de Jaén</span>
+            <h3>Qué hace diferente al aceite de oliva virgen extra de alta montaña</h3>
+          </div>
+          <div class="caso-cuerpo">
+            <div>
+              <h4>El reto</h4>
+              <p>Demostrar con datos si el aceite de los olivares de alta montaña es distinto, en qué lo es y si la diferencia se debe a la altitud o al tipo de cultivo, para poder usarlo como argumento de venta.</p>
+            </div>
+            <div>
+              <h4>Qué hicimos</h4>
+              <ul>
+                <li>Limpieza y control de calidad de los datos de más de 100 compuestos químicos, agrupados en 7 familias.</li>
+                <li>Elección del método estadístico adecuado para cada variable, sin forzar un test único.</li>
+                <li>Análisis del efecto de la altitud, del cultivo de secano o regadío y de su combinación.</li>
+                <li>Un índice químico que resume cómo cambia la composición del aceite a lo largo del gradiente de altitud.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>El resultado</h4>
+              <p>Las variables que distinguen al aceite de alta montaña, convertidas en argumentos de valor que el sector puede comunicar.</p>
+              <p class="caso-aplica">El mismo método sirve para tu empresa: comparar parcelas, proveedores o lotes, o comprobar si un producto nuevo mejora de verdad.</p>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -129,7 +198,7 @@
     <section class="seccion llamada">
       <div class="contenedor">
         <h2>Impulsa tu proyecto</h2>
-        <p>Da el salto hacia una gestión fundamentada en datos sólidos. Cuéntanos los retos de tu organización y diseñaremos la solución analítica idónea para ti.</p>
+        <p>Cuéntanos qué informe te quita más horas o qué decisión estás tomando sin datos. Te responderemos con una propuesta concreta.</p>
         <a class="boton boton-lleno" href="#contacto">Habla con nosotros</a>
       </div>
     </section>
@@ -176,6 +245,7 @@
           <h3>DATADIBE</h3>
           <p>Jaén, España</p>
           <p><a href="mailto:info@datadibe.com">info@datadibe.com</a></p>
+          <p><a href="https://www.linkedin.com/company/datadibe/" target="_blank" rel="noopener">DATADIBE en LinkedIn</a></p>
           <p class="nota-legal" style="margin-top:1rem">Trabajamos con empresas de toda España, en remoto o en persona en Jaén, Granada y Córdoba.</p>
         </aside>
       </div>
@@ -185,6 +255,16 @@
   <footer class="pie">
     <div class="contenedor">
       <span>© 2026 DATADIBE</span>
+      <nav aria-label="Redes" class="redes">
+        <a href="https://www.linkedin.com/company/datadibe/" target="_blank" rel="noopener" aria-label="DATADIBE en LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.75v5.6h-4v-4.95c0-1.18-.02-2.7-1.7-2.7-1.7 0-1.95 1.3-1.95 2.62v5.03H9.5z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/datadibe" target="_blank" rel="noopener" aria-label="DATADIBE en GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          GitHub
+        </a>
+      </nav>
       <nav aria-label="Legal">
         <a href="/aviso-legal/">Aviso legal</a>
         <a href="/politica-de-privacidad/">Política de privacidad</a>

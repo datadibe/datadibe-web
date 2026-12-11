@@ -1,0 +1,32 @@
+/* Ampliación de estilos: servicios, cómo trabajamos, casos y redes del pie */
+
+/* Servicios: 3 columnas en escritorio (5 tarjetas = 3 + 2) */
+.rejilla-servicios { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+/* Cómo trabajamos */
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); counter-reset: paso; }
+.paso { position: relative; background: var(--blanco); border: 1px solid var(--gris-claro); border-radius: var(--radio); padding: 2rem 1.6rem 1.6rem; }
+.paso-numero { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--negro); color: var(--verde); font-family: var(--serif); font-weight: 700; font-size: 1.2rem; margin-bottom: 1rem; }
+.paso p { color: var(--gris); font-size: 0.98rem; margin: 0; }
+
+/* Casos */
+.caso { border: 1px solid var(--gris-claro); border-radius: var(--radio); overflow: hidden; }
+.caso-cabeza { background: var(--negro); color: rgb(223, 228, 218); padding: 1.8rem 2rem; }
+.caso-cabeza h3 { color: var(--blanco); font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin: 0; }
+.caso-origen { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--verde); margin-bottom: 0.6rem; }
+.caso-cuerpo { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: clamp(1.5rem, 3vw, 2.5rem); padding: 2rem; }
+.caso h4 { font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--verde-oscuro); margin: 0 0 0.7rem; }
+.caso p, .caso li { color: var(--gris); font-size: 0.98rem; }
+.caso ul { margin: 0; padding-left: 1.1rem; }
+.caso li { margin-bottom: 0.5rem; }
+.caso-aplica { border-left: 4px solid var(--verde); padding-left: 1rem; color: var(--negro) !important; font-family: var(--serif); font-size: 1rem !important; }
+
+/* Redes en el pie */
+.pie .redes { display: flex; gap: 1.4rem; }
+.pie .redes a { display: inline-flex; align-items: center; gap: 0.45rem; }
+.pie .redes svg { width: 18px; height: 18px; fill: currentColor; }
+
+@media (max-width: 860px) {
+  .caso-cuerpo { grid-template-columns: 1fr; padding: 1.5rem; }
+  .caso-cabeza { padding: 1.5rem; }
+}
